@@ -1,315 +1,626 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MTools - Free online tools for PDF and images.">
-<meta name="theme-color" content="#080e1c">
-<title>MTools | Your Daily Tools</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <title>تحويل الصور إلى PDF مجانًا | أدوات PDF والصور</title>
+  <meta name="description" content="حوّل صور JPG وPNG وWebP إلى ملف PDF مجانًا، وادمج ملفات PDF واضغط ملفات PDF والصور بسهولة وأمان من متصفحك.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#080e1c">
+  <link rel="canonical" href="https://mrwanf251.github.io/mrawanf251.github.io/">
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;border-bottom:1px solid #26344d;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold;color:#399bff}
-.hero{text-align:center;padding:55px 15px 35px}
-.hero h1{font-size:35px}
-.hero h1 span{color:#399bff}
-.hero p{color:#aab7ca}
-.container{max-width:1050px;margin:auto;padding:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#111e33;border:1px solid #263c5b;border-radius:18px;padding:25px 18px;text-align:center}
-.card .emoji{font-size:38px}
-.card h3{margin:15px 0 8px}
-.card p{color:#aab7ca;font-size:14px;min-height:35px}
-button{background:#1678d3;color:white;border:0;padding:13px 22px;border-radius:10px;cursor:pointer;font-size:15px}
-button:hover{background:#258eea}
-.card button{width:100%;margin-top:10px}
-.tool{background:#111e33;border:1px solid #263c5b;border-radius:18px;padding:25px;margin:25px 0}
-.tool h2{margin-top:0}
-input[type=file]{display:block;width:100%;padding:18px;background:#0a1426;border:1px dashed #52749e;border-radius:10px;color:white;margin:15px 0}
-input[type=range]{width:100%;accent-color:#258eea}
-.status{color:#55c8ff;margin-top:15px;white-space:pre-wrap}
-footer{text-align:center;padding:35px;color:#8796ac}
-.hidden{display:none}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="تحويل الصور إلى PDF مجانًا">
+  <meta property="og:description" content="حوّل صورك إلى ملفات PDF، وادمج واضغط ملفات PDF والصور بسهولة.">
+  <meta property="og:url" content="https://mrwanf251.github.io/mrawanf251.github.io/">
 
-/* Language selector */
-#google_translate_element{min-width:150px}
-.goog-te-gadget{font-family:Arial!important;color:#fff!important}
-.goog-te-gadget .goog-te-combo{
-background:#111e33!important;
-color:#fff!important;
-border:1px solid #399bff!important;
-border-radius:9px!important;
-padding:9px!important;
-max-width:210px;
-font-size:14px!important;
-}
-.goog-te-gadget span{display:none!important}
-.goog-te-banner-frame{display:none!important}
-body{top:0!important}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "تحويل الصور إلى PDF",
+    "url": "https://mrwanf251.github.io/mrawanf251.github.io/",
+    "description": "أداة مجانية لتحويل الصور إلى PDF ودمج ملفات PDF وضغط ملفات PDF والصور.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript"
+  }
+  </script>
 
-@media(max-width:600px){
-.hero h1{font-size:29px}
-header{padding:15px 5%}
-}
-</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080e1c;
+      --panel: #111e33;
+      --panel-dark: #0a1426;
+      --border: #263c5b;
+      --blue: #399bff;
+      --blue-dark: #1678d3;
+      --muted: #aab7ca;
+      --text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      padding: 18px 7%;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    #google_translate_element { min-width: 150px; }
+
+    .goog-te-gadget {
+      font-family: Tahoma, Arial, sans-serif !important;
+      color: var(--text) !important;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      background: var(--panel) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--blue) !important;
+      border-radius: 9px !important;
+      padding: 9px !important;
+      max-width: 210px;
+      font-size: 14px !important;
+    }
+
+    .goog-te-gadget span,
+    .goog-te-banner-frame { display: none !important; }
+
+    body { top: 0 !important; }
+
+    .hero {
+      text-align: center;
+      padding: 55px 15px 35px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.35;
+      margin: 0 0 12px;
+    }
+
+    .hero h1 span { color: var(--blue); }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card,
+    .tool {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .card {
+      padding: 25px 18px;
+      text-align: center;
+    }
+
+    .card .emoji { font-size: 38px; }
+
+    .card h2 {
+      font-size: 20px;
+      margin: 12px 0 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 48px;
+    }
+
+    button {
+      background: var(--blue-dark);
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    button:hover { background: #258eea; }
+    button:active { transform: scale(.98); }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #8bc7ff;
+      outline-offset: 3px;
+    }
+
+    .card button { width: 100%; margin-top: 10px; }
+
+    .tool {
+      padding: 25px;
+      margin: 25px 0;
+      scroll-margin-top: 20px;
+    }
+
+    .tool h2 { margin-top: 0; }
+
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--panel-dark);
+      border: 1px dashed #52749e;
+      border-radius: 10px;
+      color: white;
+      margin: 15px 0;
+      font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #258eea;
+      margin: 15px 0;
+    }
+
+    label { display: inline-block; }
+
+    .status {
+      color: #55c8ff;
+      margin-top: 15px;
+      white-space: pre-wrap;
+      min-height: 1.7em;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      color: #8796ac;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 5%; }
+      .hero { padding-top: 38px; }
+      .tool { padding: 18px; }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <a class="logo" href="#home" aria-label="الصفحة الرئيسية">تحويل الصور إلى PDF</a>
+    <div id="google_translate_element" aria-label="اختيار اللغة"></div>
+  </header>
 
-<header>
-<div class="logo">.MTools</div>
-<div id="google_translate_element"></div>
-</header>
+  <section class="hero" id="home">
+    <h1>حوّل صورك إلى <span>ملفات PDF</span> بسهولة</h1>
+    <p>أدوات مجانية وسهلة لتحويل الصور ودمج ملفات PDF وضغط الملفات مباشرة من متصفحك.</p>
+  </section>
 
-<section class="hero">
-<h1>كل أدواتك في <span>مكان واحد</span></h1>
-<p>أدوات مجانية وسهلة تساعدك في حياتك اليومية.</p>
-</section>
+  <main class="container">
+    <section class="grid" aria-label="الأدوات المتاحة">
 
-<main class="container">
+      <article class="card">
+        <div class="emoji" aria-hidden="true">📄</div>
+        <h2>تحويل الصور إلى PDF</h2>
+        <p>حوّل صور JPG وPNG وWebP إلى ملف PDF واحد.</p>
+        <button type="button" onclick="showTool('images')">اختيار الصور</button>
+      </article>
 
-<div class="grid">
+      <article class="card">
+        <div class="emoji" aria-hidden="true">📚</div>
+        <h2>دمج ملفات PDF</h2>
+        <p>اجمع عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره.</p>
+        <button type="button" onclick="showTool('merge')">ابدأ الدمج</button>
+      </article>
 
-<div class="card">
-<div class="emoji">📄</div>
-<h3>تحويل الصور إلى PDF</h3>
-<p>حوّل صورك إلى ملف PDF بسهولة.</p>
-<button onclick="showTool('images')">اختيار الصور</button>
-</div>
+      <article class="card">
+        <div class="emoji" aria-hidden="true">🗜️</div>
+        <h2>ضغط PDF</h2>
+        <p>قلل حجم ملف PDF عن طريق تقليل جودة صور الصفحات.</p>
+        <button type="button" onclick="showTool('compress')">ضغط PDF</button>
+      </article>
 
-<div class="card">
-<div class="emoji">📚</div>
-<h3>دمج ملفات PDF</h3>
-<p>اجمع ملفات PDF في ملف واحد.</p>
-<button onclick="showTool('merge')">ابدأ الدمج</button>
-</div>
+      <article class="card">
+        <div class="emoji" aria-hidden="true">🖼️</div>
+        <h2>ضغط الصور</h2>
+        <p>قلل حجم الصور مع التحكم في جودة الصورة الناتجة.</p>
+        <button type="button" onclick="showTool('photo')">ضغط الصور</button>
+      </article>
 
-<div class="card">
-<div class="emoji">🗜️</div>
-<h3>ضغط PDF</h3>
-<p>قلل حجم ملفات PDF.</p>
-<button onclick="showTool('compress')">ضغط PDF</button>
-</div>
+    </section>
 
-<div class="card">
-<div class="emoji">🖼️</div>
-<h3>ضغط الصور</h3>
-<p>قلل حجم الصور مع التحكم في الجودة.</p>
-<button onclick="showTool('photo')">ضغط الصور</button>
-</div>
+    <section class="tool hidden" id="images">
+      <h2>📄 تحويل الصور إلى PDF</h2>
+      <p class="hint">اختر صورة واحدة أو أكثر. سيتم وضع كل صورة في صفحة مستقلة.</p>
+      <input type="file" id="imageFiles" accept="image/jpeg,image/png,image/webp" multiple>
+      <button type="button" onclick="imagesToPDF()">تحويل وتنزيل PDF</button>
+      <div class="status" id="imageStatus" role="status" aria-live="polite"></div>
+    </section>
 
-</div>
+    <section class="tool hidden" id="merge">
+      <h2>📚 دمج ملفات PDF</h2>
+      <p class="hint">اختر ملفين PDF على الأقل. سيُحافظ على ترتيب الملفات حسب ترتيب الاختيار.</p>
+      <input type="file" id="mergeFiles" accept=".pdf,application/pdf" multiple>
+      <button type="button" onclick="mergePDF()">دمج وتنزيل PDF</button>
+      <div class="status" id="mergeStatus" role="status" aria-live="polite"></div>
+    </section>
 
-<section class="tool hidden" id="images">
-<h2>📄 تحويل الصور إلى PDF</h2>
-<input type="file" id="imageFiles" accept="image/jpeg,image/png,image/webp" multiple>
-<button onclick="imagesToPDF()">تحويل وتنزيل PDF</button>
-<div class="status" id="imageStatus"></div>
-</section>
+    <section class="tool hidden" id="compress">
+      <h2>🗜️ ضغط PDF</h2>
+      <p class="hint">تعتمد هذه الطريقة على تحويل صفحات الملف إلى صور؛ قد يقل الحجم لكن النص لن يبقى قابلاً للتحديد والبحث.</p>
+      <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+      <label for="quality">جودة الضغط: <span id="qualityValue">60%</span></label>
+      <input type="range" id="quality" min="20" max="90" value="60"
+        oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
+      <button type="button" onclick="compressPDF()">ضغط وتنزيل PDF</button>
+      <div class="status" id="compressStatus" role="status" aria-live="polite"></div>
+    </section>
 
-<section class="tool hidden" id="merge">
-<h2>📚 دمج ملفات PDF</h2>
-<input type="file" id="mergeFiles" accept=".pdf,application/pdf" multiple>
-<button onclick="mergePDF()">دمج وتنزيل PDF</button>
-<div class="status" id="mergeStatus"></div>
-</section>
+    <section class="tool hidden" id="photo">
+      <h2>🖼️ ضغط الصور</h2>
+      <input type="file" id="photoFiles" accept="image/jpeg,image/png,image/webp" multiple>
+      <label for="photoRange">جودة الصورة: <span id="photoQuality">70%</span></label>
+      <input type="range" id="photoRange" min="10" max="100" value="70"
+        oninput="document.getElementById('photoQuality').textContent=this.value+'%'">
+      <button type="button" onclick="compressImages()">ضغط وتنزيل الصور</button>
+      <div class="status" id="photoStatus" role="status" aria-live="polite"></div>
+    </section>
 
-<section class="tool hidden" id="compress">
-<h2>🗜️ ضغط PDF</h2>
-<p>اختر ملف PDF لتقليل حجمه عن طريق إعادة إنشاء صفحاته كصور.</p>
-<input type="file" id="pdfFile" accept=".pdf,application/pdf">
-<label>جودة الضغط: <span id="qualityValue">60%</span></label>
-<input type="range" id="quality" min="20" max="90" value="60" oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
-<button onclick="compressPDF()">ضغط وتنزيل PDF</button>
-<div class="status" id="compressStatus"></div>
-</section>
+  </main>
 
-<section class="tool hidden" id="photo">
-<h2>🖼️ ضغط الصور</h2>
-<input type="file" id="photoFiles" accept="image/*" multiple>
-<label>جودة الصورة: <span id="photoQuality">70%</span></label>
-<input type="range" id="photoRange" min="10" max="100" value="70" oninput="document.getElementById('photoQuality').textContent=this.value+'%'">
-<button onclick="compressImages()">ضغط وتنزيل الصور</button>
-<div class="status" id="photoStatus"></div>
-</section>
+  <footer>
+    © <span id="year">2026</span> تحويل الصور إلى PDF - جميع الحقوق محفوظة
+  </footer>
 
-</main>
+  <script>
+    const $ = id => document.getElementById(id);
 
-<footer>
-© 2026 MTools - جميع الحقوق محفوظة
-</footer>
+    function showTool(id) {
+      document.querySelectorAll('.tool').forEach(section => section.classList.add('hidden'));
+      const selected = $(id);
+      if (!selected) return;
+      selected.classList.remove('hidden');
+      selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-<script>
-const $ = id => document.getElementById(id);
+    function downloadBlob(blob, name) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
 
-function showTool(id){
-document.querySelectorAll('.tool').forEach(x=>x.classList.add('hidden'));
-$(id).classList.remove('hidden');
-$(id).scrollIntoView({behavior:'smooth'});
-}
+    function readData(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('تعذرت قراءة الملف.'));
+        reader.readAsDataURL(file);
+      });
+    }
 
-function downloadBlob(blob,name){
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=name;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('تعذر فتح إحدى الصور.'));
+        img.src = src;
+      });
+    }
 
-function readData(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsDataURL(file);
-});
-}
+    async function imageFileToJpegData(file, quality = 0.92) {
+      const image = await loadImage(await readData(file));
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth || image.width;
+      canvas.height = image.naturalHeight || image.height;
 
-function loadImage(src){
-return new Promise((resolve,reject)=>{
-const img=new Image();
-img.onload=()=>resolve(img);
-img.onerror=reject;
-img.src=src;
-});
-}
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('المتصفح لا يدعم معالجة الصور.');
 
-async function imagesToPDF(){
-const files=[...$('imageFiles').files];
-if(!files.length)return alert('اختر الصور أولاً');
-const status=$('imageStatus');
-try{
-status.textContent='جاري التحويل...';
-const {jsPDF}=window.jspdf;
-let pdf=null;
-for(let i=0;i<files.length;i++){
-const file=files[i];
-const data=await readData(file);
-const img=await loadImage(data);
-if(!pdf)pdf=new jsPDF();
-else pdf.addPage();
-const w=pdf.internal.pageSize.getWidth();
-const h=pdf.internal.pageSize.getHeight();
-const ratio=Math.min(w/img.width,h/img.height);
-const iw=img.width*ratio,ih=img.height*ratio;
-const format=file.type==='image/png'?'PNG':'JPEG';
-pdf.addImage(data,format,(w-iw)/2,(h-ih)/2,iw,ih);
-}
-pdf.save('MTools-Images.pdf');
-status.textContent='تم التحويل بنجاح!';
-}catch(e){
-console.error(e);
-status.textContent='حدث خطأ أثناء التحويل.';
-}
-}
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0);
 
-async function mergePDF(){
-const files=[...$('mergeFiles').files];
-if(files.length<2)return alert('اختر ملفي PDF على الأقل');
-const status=$('mergeStatus');
-try{
-status.textContent='جاري الدمج...';
-const merged=await PDFLib.PDFDocument.create();
-for(const file of files){
-const bytes=await file.arrayBuffer();
-const pdf=await PDFLib.PDFDocument.load(bytes);
-const pages=await merged.copyPages(pdf,pdf.getPageIndices());
-pages.forEach(p=>merged.addPage(p));
-}
-const result=await merged.save();
-downloadBlob(new Blob([result],{type:'application/pdf'}),'MTools-Merged.pdf');
-status.textContent='تم دمج الملفات بنجاح!';
-}catch(e){
-console.error(e);
-status.textContent='تعذر الدمج. تأكد أن الملفات سليمة وغير محمية بكلمة مرور.';
-}
-}
+      const data = canvas.toDataURL('image/jpeg', quality);
+      return { data, width: canvas.width, height: canvas.height };
+    }
 
-async function compressPDF(){
-const file=$('pdfFile').files[0];
-if(!file)return alert('اختر ملف PDF');
-const status=$('compressStatus');
-try{
-status.textContent='جاري ضغط الصفحات...';
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const bytes=await file.arrayBuffer();
-const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
-const {jsPDF}=window.jspdf;
-const quality=Number($('quality').value)/100;
-let output=null;
-for(let i=1;i<=pdf.numPages;i++){
-const page=await pdf.getPage(i);
-const viewport=page.getViewport({scale:1.3});
-const canvas=document.createElement('canvas');
-canvas.width=viewport.width;
-canvas.height=viewport.height;
-const ctx=canvas.getContext('2d');
-await page.render({canvasContext:ctx,viewport}).promise;
-const data=canvas.toDataURL('image/jpeg',quality);
-const orientation=viewport.width>viewport.height?'landscape':'portrait';
-if(!output)output=new jsPDF({orientation,unit:'px',format:[viewport.width,viewport.height]});
-else output.addPage([viewport.width,viewport.height],orientation);
-output.addImage(data,'JPEG',0,0,viewport.width,viewport.height);
-canvas.width=1;
-canvas.height=1;
-}
-output.save('MTools-Compressed.pdf');
-status.textContent='انتهى الضغط. قد لا يصغر الحجم في كل الملفات.';
-}catch(e){
-console.error(e);
-status.textContent='حدث خطأ أثناء الضغط. تأكد من سلامة ملف PDF.';
-}
-}
+    async function imagesToPDF() {
+      const files = [...$('imageFiles').files];
+      const status = $('imageStatus');
 
-async function compressImages(){
-const files=[...$('photoFiles').files];
-if(!files.length)return alert('اختر الصور أولاً');
-const quality=Number($('photoRange').value)/100;
-const status=$('photoStatus');
-try{
-status.textContent='جاري ضغط الصور...';
-for(let i=0;i<files.length;i++){
-const img=await loadImage(await readData(files[i]));
-const canvas=document.createElement('canvas');
-canvas.width=img.width;
-canvas.height=img.height;
-const ctx=canvas.getContext('2d');
-ctx.fillStyle='#fff';
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.drawImage(img,0,0);
-const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
-if(!blob)throw new Error('Compression failed');
-downloadBlob(blob,files[i].name.replace(/\.[^.]+$/,'')+'-compressed.jpg');
-await new Promise(resolve=>setTimeout(resolve,350));
-}
-status.textContent='تم ضغط الصور وتنزيلها!';
-}catch(e){
-console.error(e);
-status.textContent='حدث خطأ أثناء ضغط الصور.';
-}
-}
-</script>
+      if (!files.length) {
+        alert('اختر صورة واحدة على الأقل أولاً.');
+        return;
+      }
 
-<!-- Google Translate: language selection -->
-<script>
-function googleTranslateElementInit(){
-new google.translate.TranslateElement({
-pageLanguage:'ar',
-autoDisplay:false,
-layout:google.translate.TranslateElement.InlineLayout.SIMPLE
-},'google_translate_element');
-}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      try {
+        if (!window.jspdf) {
+          throw new Error('مكتبة إنشاء PDF لم يتم تحميلها. حدّث الصفحة وحاول مرة أخرى.');
+        }
+
+        status.textContent = 'جاري تحويل الصور...';
+
+        const { jsPDF } = window.jspdf;
+        let pdf = null;
+
+        for (let i = 0; i < files.length; i++) {
+          if (!files[i].type.startsWith('image/')) continue;
+
+          const image = await imageFileToJpegData(files[i]);
+          const orientation = image.width > image.height ? 'landscape' : 'portrait';
+
+          if (!pdf) {
+            pdf = new jsPDF({ orientation, unit: 'pt', format: 'a4' });
+          } else {
+            pdf.addPage('a4', orientation);
+          }
+
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+          const ratio = Math.min(pageWidth / image.width, pageHeight / image.height);
+          const width = image.width * ratio;
+          const height = image.height * ratio;
+
+          pdf.addImage(
+            image.data,
+            'JPEG',
+            (pageWidth - width) / 2,
+            (pageHeight - height) / 2,
+            width,
+            height
+          );
+
+          status.textContent = `جاري تجهيز الصورة ${i + 1} من ${files.length}...`;
+        }
+
+        if (!pdf) throw new Error('لم يتم العثور على صور صالحة.');
+
+        pdf.save('images-to-pdf.pdf');
+        status.textContent = 'تم تحويل الصور بنجاح وتنزيل ملف PDF.';
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message || 'حدث خطأ أثناء تحويل الصور.';
+      }
+    }
+
+    async function mergePDF() {
+      const files = [...$('mergeFiles').files];
+      const status = $('mergeStatus');
+
+      if (files.length < 2) {
+        alert('اختر ملفي PDF على الأقل.');
+        return;
+      }
+
+      try {
+        if (!window.PDFLib) {
+          throw new Error('مكتبة PDF لم يتم تحميلها. حدّث الصفحة وحاول مرة أخرى.');
+        }
+
+        status.textContent = 'جاري دمج الملفات...';
+        const merged = await PDFLib.PDFDocument.create();
+
+        for (let i = 0; i < files.length; i++) {
+          const bytes = await files[i].arrayBuffer();
+          const source = await PDFLib.PDFDocument.load(bytes);
+          const pages = await merged.copyPages(source, source.getPageIndices());
+
+          pages.forEach(page => merged.addPage(page));
+          status.textContent = `تمت معالجة ${i + 1} من ${files.length} ملفات...`;
+        }
+
+        const result = await merged.save();
+
+        downloadBlob(
+          new Blob([result], { type: 'application/pdf' }),
+          'merged-pdf-files.pdf'
+        );
+
+        status.textContent = 'تم دمج الملفات بنجاح وتنزيل الملف.';
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'تعذر الدمج. تأكد من سلامة الملفات وأنها غير محمية بكلمة مرور.';
+      }
+    }
+
+    async function compressPDF() {
+      const file = $('pdfFile').files[0];
+      const status = $('compressStatus');
+
+      if (!file) {
+        alert('اختر ملف PDF أولاً.');
+        return;
+      }
+
+      try {
+        if (!window.pdfjsLib || !window.jspdf) {
+          throw new Error('مكتبات PDF لم يتم تحميلها. حدّث الصفحة وحاول مرة أخرى.');
+        }
+
+        status.textContent = 'جاري تجهيز صفحات الملف...';
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        const bytes = await file.arrayBuffer();
+        const source = await pdfjsLib.getDocument({ data: bytes }).promise;
+        const { jsPDF } = window.jspdf;
+        const quality = Number($('quality').value) / 100;
+        let output = null;
+
+        for (let i = 1; i <= source.numPages; i++) {
+          const page = await source.getPage(i);
+          const viewport = page.getViewport({ scale: 1.3 });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+
+          const context = canvas.getContext('2d', { alpha: false });
+          if (!context) throw new Error('تعذرت معالجة صفحات PDF.');
+
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: context, viewport }).promise;
+
+          const data = canvas.toDataURL('image/jpeg', quality);
+          const orientation = viewport.width > viewport.height ? 'landscape' : 'portrait';
+
+          if (!output) {
+            output = new jsPDF({
+              orientation,
+              unit: 'pt',
+              format: [viewport.width, viewport.height]
+            });
+          } else {
+            output.addPage([viewport.width, viewport.height], orientation);
+          }
+
+          output.addImage(data, 'JPEG', 0, 0, viewport.width, viewport.height);
+
+          canvas.width = 1;
+          canvas.height = 1;
+
+          status.textContent = `جاري ضغط الصفحة ${i} من ${source.numPages}...`;
+        }
+
+        if (!output) throw new Error('ملف PDF لا يحتوي على صفحات.');
+
+        output.save('compressed-pdf.pdf');
+        status.textContent = 'انتهى الضغط. تذكّر أن حجم بعض الملفات قد لا يقل بعد الضغط.';
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message || 'حدث خطأ أثناء ضغط الملف.';
+      }
+    }
+
+    async function compressImages() {
+      const files = [...$('photoFiles').files];
+      const quality = Number($('photoRange').value) / 100;
+      const status = $('photoStatus');
+
+      if (!files.length) {
+        alert('اختر صورة واحدة على الأقل.');
+        return;
+      }
+
+      try {
+        status.textContent = 'جاري ضغط الصور...';
+
+        for (let i = 0; i < files.length; i++) {
+          const image = await loadImage(await readData(files[i]));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth || image.width;
+          canvas.height = image.naturalHeight || image.height;
+
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('المتصفح لا يدعم معالجة الصور.');
+
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0);
+
+          const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve, 'image/jpeg', quality)
+          );
+
+          canvas.width = 1;
+          canvas.height = 1;
+
+          if (!blob) throw new Error('تعذر ضغط إحدى الصور.');
+
+          const baseName =
+            files[i].name.replace(/\.[^.]+$/, '') || `image-${i + 1}`;
+
+          downloadBlob(blob, `${baseName}-compressed.jpg`);
+
+          status.textContent = `تم ضغط ${i + 1} من ${files.length} صور...`;
+          await new Promise(resolve => setTimeout(resolve, 250));
+        }
+
+        status.textContent = 'تم ضغط الصور وتنزيلها.';
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message || 'حدث خطأ أثناء ضغط الصور.';
+      }
+    }
+
+    $('year').textContent = new Date().getFullYear();
+
+    function googleTranslateElementInit() {
+      if (!window.google || !google.translate) return;
+
+      new google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+
+    window.googleTranslateElementInit = googleTranslateElementInit;
+  </script>
+
+  <script
+    src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    defer>
+  </script>
 
 </body>
 </html>
