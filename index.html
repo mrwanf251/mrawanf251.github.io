@@ -4,18 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTools | أدواتك اليومية</title>
+<meta name="description" content="MTools - Free online tools for PDF and images.">
+<meta name="theme-color" content="#080e1c">
+<title>MTools | Your Daily Tools</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;border-bottom:1px solid #26344d;display:flex;justify-content:space-between;align-items:center}
+header{padding:22px 7%;border-bottom:1px solid #26344d;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:27px;font-weight:bold;color:#399bff}
-button{background:#1678d3;color:white;border:0;padding:13px 22px;border-radius:10px;cursor:pointer;font-size:15px}
-button:hover{background:#258eea}
 .hero{text-align:center;padding:55px 15px 35px}
 .hero h1{font-size:35px}
 .hero h1 span{color:#399bff}
@@ -26,22 +27,45 @@ button:hover{background:#258eea}
 .card .emoji{font-size:38px}
 .card h3{margin:15px 0 8px}
 .card p{color:#aab7ca;font-size:14px;min-height:35px}
+button{background:#1678d3;color:white;border:0;padding:13px 22px;border-radius:10px;cursor:pointer;font-size:15px}
+button:hover{background:#258eea}
 .card button{width:100%;margin-top:10px}
 .tool{background:#111e33;border:1px solid #263c5b;border-radius:18px;padding:25px;margin:25px 0}
 .tool h2{margin-top:0}
 input[type=file]{display:block;width:100%;padding:18px;background:#0a1426;border:1px dashed #52749e;border-radius:10px;color:white;margin:15px 0}
 input[type=range]{width:100%;accent-color:#258eea}
 .status{color:#55c8ff;margin-top:15px;white-space:pre-wrap}
-.download{display:inline-block;margin-top:15px;color:#55c8ff}
 footer{text-align:center;padding:35px;color:#8796ac}
 .hidden{display:none}
+
+/* Language selector */
+#google_translate_element{min-width:150px}
+.goog-te-gadget{font-family:Arial!important;color:#fff!important}
+.goog-te-gadget .goog-te-combo{
+background:#111e33!important;
+color:#fff!important;
+border:1px solid #399bff!important;
+border-radius:9px!important;
+padding:9px!important;
+max-width:210px;
+font-size:14px!important;
+}
+.goog-te-gadget span{display:none!important}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+
+@media(max-width:600px){
+.hero h1{font-size:29px}
+header{padding:15px 5%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">.MTools</div>
-<button onclick="toggleLang()">English / عربي</button>
+<div id="google_translate_element"></div>
 </header>
 
 <section class="hero">
@@ -50,7 +74,9 @@ footer{text-align:center;padding:35px;color:#8796ac}
 </section>
 
 <main class="container">
+
 <div class="grid">
+
 <div class="card">
 <div class="emoji">📄</div>
 <h3>تحويل الصور إلى PDF</h3>
@@ -78,11 +104,12 @@ footer{text-align:center;padding:35px;color:#8796ac}
 <p>قلل حجم الصور مع التحكم في الجودة.</p>
 <button onclick="showTool('photo')">ضغط الصور</button>
 </div>
+
 </div>
 
 <section class="tool hidden" id="images">
 <h2>📄 تحويل الصور إلى PDF</h2>
-<input type="file" id="imageFiles" accept="image/*" multiple>
+<input type="file" id="imageFiles" accept="image/jpeg,image/png,image/webp" multiple>
 <button onclick="imagesToPDF()">تحويل وتنزيل PDF</button>
 <div class="status" id="imageStatus"></div>
 </section>
@@ -99,7 +126,7 @@ footer{text-align:center;padding:35px;color:#8796ac}
 <p>اختر ملف PDF لتقليل حجمه عن طريق إعادة إنشاء صفحاته كصور.</p>
 <input type="file" id="pdfFile" accept=".pdf,application/pdf">
 <label>جودة الضغط: <span id="qualityValue">60%</span></label>
-<input type="range" id="quality" min="20" max="90" value="60" oninput="qualityValue.textContent=this.value+'%'">
+<input type="range" id="quality" min="20" max="90" value="60" oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
 <button onclick="compressPDF()">ضغط وتنزيل PDF</button>
 <div class="status" id="compressStatus"></div>
 </section>
@@ -108,10 +135,11 @@ footer{text-align:center;padding:35px;color:#8796ac}
 <h2>🖼️ ضغط الصور</h2>
 <input type="file" id="photoFiles" accept="image/*" multiple>
 <label>جودة الصورة: <span id="photoQuality">70%</span></label>
-<input type="range" id="photoRange" min="10" max="100" value="70" oninput="photoQuality.textContent=this.value+'%'">
+<input type="range" id="photoRange" min="10" max="100" value="70" oninput="document.getElementById('photoQuality').textContent=this.value+'%'">
 <button onclick="compressImages()">ضغط وتنزيل الصور</button>
 <div class="status" id="photoStatus"></div>
 </section>
+
 </main>
 
 <footer>
@@ -132,31 +160,10 @@ const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
 a.href=url;
 a.download=name;
+document.body.appendChild(a);
 a.click();
+a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
-
-async function imagesToPDF(){
-const files=[...$('imageFiles').files];
-if(!files.length)return alert('اختر الصور أولاً');
-const status=$('imageStatus');
-try{
-status.textContent='جاري التحويل...';
-const {jsPDF}=window.jspdf;
-const pdf=new jsPDF();
-for(let i=0;i<files.length;i++){
-const data=await readData(files[i]);
-const img=await loadImage(data);
-if(i>0)pdf.addPage();
-const w=pdf.internal.pageSize.getWidth();
-const h=pdf.internal.pageSize.getHeight();
-const ratio=Math.min(w/img.width,h/img.height);
-const iw=img.width*ratio,ih=img.height*ratio;
-pdf.addImage(data,'JPEG',(w-iw)/2,(h-ih)/2,iw,ih);
-}
-pdf.save('MTools-Images.pdf');
-status.textContent='تم التحويل بنجاح!';
-}catch(e){status.textContent='حدث خطأ: '+e.message}
 }
 
 function readData(file){
@@ -177,9 +184,38 @@ img.src=src;
 });
 }
 
+async function imagesToPDF(){
+const files=[...$('imageFiles').files];
+if(!files.length)return alert('اختر الصور أولاً');
+const status=$('imageStatus');
+try{
+status.textContent='جاري التحويل...';
+const {jsPDF}=window.jspdf;
+let pdf=null;
+for(let i=0;i<files.length;i++){
+const file=files[i];
+const data=await readData(file);
+const img=await loadImage(data);
+if(!pdf)pdf=new jsPDF();
+else pdf.addPage();
+const w=pdf.internal.pageSize.getWidth();
+const h=pdf.internal.pageSize.getHeight();
+const ratio=Math.min(w/img.width,h/img.height);
+const iw=img.width*ratio,ih=img.height*ratio;
+const format=file.type==='image/png'?'PNG':'JPEG';
+pdf.addImage(data,format,(w-iw)/2,(h-ih)/2,iw,ih);
+}
+pdf.save('MTools-Images.pdf');
+status.textContent='تم التحويل بنجاح!';
+}catch(e){
+console.error(e);
+status.textContent='حدث خطأ أثناء التحويل.';
+}
+}
+
 async function mergePDF(){
 const files=[...$('mergeFiles').files];
-if(!files.length)return alert('اختر ملفات PDF');
+if(files.length<2)return alert('اختر ملفي PDF على الأقل');
 const status=$('mergeStatus');
 try{
 status.textContent='جاري الدمج...';
@@ -193,7 +229,10 @@ pages.forEach(p=>merged.addPage(p));
 const result=await merged.save();
 downloadBlob(new Blob([result],{type:'application/pdf'}),'MTools-Merged.pdf');
 status.textContent='تم دمج الملفات بنجاح!';
-}catch(e){status.textContent='تعذر الدمج. تأكد أن الملفات سليمة وغير محمية بكلمة مرور.'}
+}catch(e){
+console.error(e);
+status.textContent='تعذر الدمج. تأكد أن الملفات سليمة وغير محمية بكلمة مرور.';
+}
 }
 
 async function compressPDF(){
@@ -202,6 +241,7 @@ if(!file)return alert('اختر ملف PDF');
 const status=$('compressStatus');
 try{
 status.textContent='جاري ضغط الصفحات...';
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const bytes=await file.arrayBuffer();
 const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
 const {jsPDF}=window.jspdf;
@@ -216,13 +256,19 @@ canvas.height=viewport.height;
 const ctx=canvas.getContext('2d');
 await page.render({canvasContext:ctx,viewport}).promise;
 const data=canvas.toDataURL('image/jpeg',quality);
-if(!output)output=new jsPDF({orientation:viewport.width>viewport.height?'landscape':'portrait',unit:'px',format:[viewport.width,viewport.height]});
-else output.addPage([viewport.width,viewport.height],viewport.width>viewport.height?'landscape':'portrait');
+const orientation=viewport.width>viewport.height?'landscape':'portrait';
+if(!output)output=new jsPDF({orientation,unit:'px',format:[viewport.width,viewport.height]});
+else output.addPage([viewport.width,viewport.height],orientation);
 output.addImage(data,'JPEG',0,0,viewport.width,viewport.height);
+canvas.width=1;
+canvas.height=1;
 }
 output.save('MTools-Compressed.pdf');
-status.textContent='انتهى الضغط. ملاحظة: قد لا يصغر الحجم في كل الملفات.';
-}catch(e){status.textContent='حدث خطأ أثناء الضغط: '+e.message}
+status.textContent='انتهى الضغط. قد لا يصغر الحجم في كل الملفات.';
+}catch(e){
+console.error(e);
+status.textContent='حدث خطأ أثناء الضغط. تأكد من سلامة ملف PDF.';
+}
 }
 
 async function compressImages(){
@@ -237,17 +283,34 @@ const img=await loadImage(await readData(files[i]));
 const canvas=document.createElement('canvas');
 canvas.width=img.width;
 canvas.height=img.height;
-canvas.getContext('2d').drawImage(img,0,0);
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.drawImage(img,0,0);
 const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+if(!blob)throw new Error('Compression failed');
 downloadBlob(blob,files[i].name.replace(/\.[^.]+$/,'')+'-compressed.jpg');
+await new Promise(resolve=>setTimeout(resolve,350));
 }
 status.textContent='تم ضغط الصور وتنزيلها!';
-}catch(e){status.textContent='حدث خطأ: '+e.message}
+}catch(e){
+console.error(e);
+status.textContent='حدث خطأ أثناء ضغط الصور.';
 }
-
-function toggleLang(){
-alert('سيتم إضافة الترجمة الإنجليزية الكاملة في تحديث قادم.');
 }
 </script>
+
+<!-- Google Translate: language selection -->
+<script>
+function googleTranslateElementInit(){
+new google.translate.TranslateElement({
+pageLanguage:'ar',
+autoDisplay:false,
+layout:google.translate.TranslateElement.InlineLayout.SIMPLE
+},'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>
